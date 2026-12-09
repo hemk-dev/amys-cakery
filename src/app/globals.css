@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ---------- Brand tokens (from Amy's logo: icing pink, gold sprinkles) ---------- */
+@theme {
+  --color-cream: #fbf3ec;      /* vanilla ground */
+  --color-cream-2: #f5e6da;    /* raised cream */
+  --color-ink: #2b1720;        /* cocoa-plum text */
+  --color-cocoa: #241219;      /* dark ground */
+  --color-pink: #e85080;       /* logo pink: large type & decoration only */
+  --color-berry: #b8235a;      /* text + buttons (white on berry 5.9:1) */
+  --color-berry-deep: #951a48;
+  --color-blush: #fadbe5;
+  --color-petal: #fdeef3;
+  --color-gold: #b07f2a;
+  --color-mint: #cdebdf;
+  --color-butter: #fbe7a1;
+  --color-sky: #cfe6f4;
+  --color-muted: #6b5360;      /* muted text on cream (6.6:1) */
+  --color-line: #ead6ca;
+
+  --font-display: var(--font-bricolage), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --header-h: 4.5rem;
+  color-scheme: light;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-pink); color: #fff; }
+
+:focus-visible {
+  outline: 2.5px solid var(--color-berry);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible { outline-color: var(--color-blush); }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+
+/* ---------- Grain ---------- */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.975rem;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    scale 140ms var(--ease-out);
+}
+.btn:active { scale: 0.97; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--color-berry); color: #fff; }
+.btn-primary:active { background: var(--color-berry-deep); }
+.btn-dark { background: var(--color-ink); color: var(--color-cream); }
+.btn-ghost { border: 1.5px solid currentColor; color: inherit; }
+.btn .arrow { transition: translate 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--color-berry-deep); }
+  .btn-dark:hover { background: #45263a; }
+  .btn-ghost:hover { background: color-mix(in oklab, currentColor 9%, transparent); }
+  .btn:hover .arrow { translate: 3px 0; }
+}
+
+/* Small round icon button (qty steppers, close) */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  touch-action: manipulation;
+  transition: background-color 180ms ease, scale 140ms var(--ease-out);
+}
+.icon-btn:active { scale: 0.92; }
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: color-mix(in oklab, currentColor 9%, transparent); }
+}
+
+/* ---------- Links ---------- */
+.slink { position: relative; }
+.slink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .slink:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ---------- Hero entrance (CSS, once per load) ---------- */
+.mask-line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.06em 0.04em;
+  margin-block: -0.06em -0.04em;
+}
+.mask-line > span {
+  display: inline-block;
+  animation: line-up 950ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+.hero-fade {
+  animation: soft-up 700ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0ms) + 420ms);
+}
+.hero-pop {
+  animation: pop-in 800ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0ms) + 200ms);
+}
+/* The LCP photo never starts invisible: it rises, opacity stays 1 */
+.hero-rise { animation: rise 1150ms var(--ease-out) both 80ms; }
+@keyframes rise { from { transform: translateY(48px) scale(0.965); } }
+@keyframes line-up { from { transform: translateY(108%); } }
+@keyframes soft-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(28px) scale(0.94) rotate(var(--r0, 0deg)); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Rotating sticker */
+.spin-slow { animation: spin 18s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- Scroll reveals (hidden only when scripting is on) ---------- */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+    transition:
+      opacity 800ms var(--ease-out),
+      transform 800ms var(--ease-out),
+      filter 800ms var(--ease-out);
+    transition-delay: calc(min(var(--stagger, 0), 6) * 65ms);
+  }
+  [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+  [data-wipe] {
+    clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+    transition: clip-path 1100ms var(--ease-in-out);
+    transition-delay: calc(min(var(--stagger, 0), 6) * 70ms);
+  }
+  [data-wipe].is-in { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+}
+
+/* Scroll-linked word reveal in the statement */
+.word { transition: opacity 300ms ease, color 300ms ease; }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-rev { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+}
+
+/* ---------- Cards ---------- */
+.card-img { transition: scale 700ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card-img { scale: 1.045; }
+}
+
+/* Arch frame */
+.arch { border-radius: 999px 999px 1.5rem 1.5rem; overflow: hidden; isolation: isolate; }
+
+/* ---------- Tabs ---------- */
+.tab {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: color 220ms ease, scale 140ms var(--ease-out);
+}
+.tab:active { scale: 0.97; }
+
+/* ---------- Segmented choice (checkout radios) ---------- */
+.choice {
+  transition: border-color 200ms ease, background-color 200ms ease, scale 140ms var(--ease-out);
+}
+.choice:active { scale: 0.985; }
+.choice:has(input:checked) {
+  border-color: var(--color-berry);
+  background: var(--color-petal);
+}
+.choice:has(input:focus-visible) {
+  outline: 2.5px solid var(--color-berry);
+  outline-offset: 3px;
+}
+
+/* ---------- Fields ---------- */
+.field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--color-line);
+  background: #fff;
+  font-size: 1rem; /* 16px: no zoom on iOS */
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.field:focus { outline: none; border-color: var(--color-berry); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-berry) 16%, transparent); }
+.field[aria-invalid="true"] { border-color: #b3261e; }
+
+/* ---------- FAQ: smooth open where supported ---------- */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 320ms var(--ease-out),
+    content-visibility 320ms allow-discrete;
+}
+.faq[open]::details-content { block-size: auto; }
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .plus { transition: rotate 260ms var(--ease-out); }
+.faq[open] .plus { rotate: 45deg; }
+
+/* ---------- Header ---------- */
+.site-header { transition: background-color 300ms ease, box-shadow 300ms ease; }
+
+/* Cart badge bump on add */
+.badge-bump { animation: bump 420ms var(--ease-out); }
+@keyframes bump { 30% { scale: 1.28; } }
+
+/* ---------- Drawer ---------- */
+.drawer { visibility: hidden; transition: visibility 0s linear 480ms; }
+.drawer[data-open="true"] { visibility: visible; transition-delay: 0s; }
+.drawer-panel {
+  transform: translateX(100%);
+  transition: transform 480ms var(--ease-drawer);
+}
+.drawer-backdrop {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+[data-open="true"] .drawer-panel { transform: none; }
+[data-open="true"] .drawer-backdrop { opacity: 1; }
+
+/* ---------- Phone action bar ---------- */
+.action-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+/* ---------- Reduced motion: fades only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mask-line > span,
+  .hero-fade,
+  .hero-pop { animation-name: fade; }
+  .hero-rise { animation: none; }
+  .spin-slow, .marquee { animation: none; }
+  [data-reveal] { transform: none !important; filter: none !important; }
+  [data-wipe] { clip-path: none !important; transition: none !important; }
+  .card-img { transition: none; }
+  .drawer-panel { transform: none; opacity: 0; transition: opacity 220ms ease; }
+  [data-open="true"] .drawer-panel { opacity: 1; }
+  .badge-bump { animation: none; }
+}
