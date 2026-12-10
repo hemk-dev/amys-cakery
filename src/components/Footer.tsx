@@ -11,7 +11,7 @@ export default function Footer() {
           <p>
             {site.name} · {site.area} · Licensed CA cottage food operator
           </p>
-          <p>Website by Hem Kamli</p>
+          <p>Website by <a href="https://hemkamli.vercel.app/" target="_blank" rel="noopener" className="slink">Hem Kamli</a></p>
           <nav aria-label="Footer" className="flex gap-5 font-semibold">
             <a className="slink" href={site.instagram} target="_blank" rel="noopener">Instagram</a>
             <a className="slink" href={site.facebook} target="_blank" rel="noopener">Facebook</a>
